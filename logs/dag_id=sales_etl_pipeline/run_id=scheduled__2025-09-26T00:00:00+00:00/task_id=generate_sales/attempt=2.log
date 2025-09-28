@@ -1,0 +1,65 @@
+[2025-09-27T12:15:00.139+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-09-27T12:15:00.192+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: sales_etl_pipeline.generate_sales scheduled__2025-09-26T00:00:00+00:00 [queued]>
+[2025-09-27T12:15:00.203+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: sales_etl_pipeline.generate_sales scheduled__2025-09-26T00:00:00+00:00 [queued]>
+[2025-09-27T12:15:00.204+0000] {taskinstance.py:2306} INFO - Starting attempt 2 of 2
+[2025-09-27T12:15:00.224+0000] {taskinstance.py:2330} INFO - Executing <Task(BashOperator): generate_sales> on 2025-09-26 00:00:00+00:00
+[2025-09-27T12:15:00.233+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'sales_etl_pipeline', 'generate_sales', 'scheduled__2025-09-26T00:00:00+00:00', '--job-id', '5', '--raw', '--subdir', 'DAGS_FOLDER/sales_etl_dag.py', '--cfg-path', '/tmp/tmpdtijoinv']
+[2025-09-27T12:15:00.236+0000] {standard_task_runner.py:91} INFO - Job 5: Subtask generate_sales
+[2025-09-27T12:15:00.238+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:62 DeprecationWarning: This process (pid=819) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2025-09-27T12:15:00.239+0000] {standard_task_runner.py:64} INFO - Started process 820 to run task
+[2025-09-27T12:15:00.317+0000] {task_command.py:426} INFO - Running <TaskInstance: sales_etl_pipeline.generate_sales scheduled__2025-09-26T00:00:00+00:00 [running]> on host 2a474fce4332
+[2025-09-27T12:15:00.462+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='hafiz' AIRFLOW_CTX_DAG_ID='sales_etl_pipeline' AIRFLOW_CTX_TASK_ID='generate_sales' AIRFLOW_CTX_EXECUTION_DATE='2025-09-26T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-09-26T00:00:00+00:00'
+[2025-09-27T12:15:00.463+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-09-27T12:15:00.483+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2025-09-27T12:15:00.484+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'python /home/***/scripts/generate_larges_sales_data.py']
+[2025-09-27T12:15:00.497+0000] {subprocess.py:86} INFO - Output:
+[2025-09-27T12:15:10.697+0000] {subprocess.py:93} INFO - <class 'pandas.core.frame.DataFrame'>
+[2025-09-27T12:15:10.697+0000] {subprocess.py:93} INFO - RangeIndex: 5000000 entries, 0 to 4999999
+[2025-09-27T12:15:10.698+0000] {subprocess.py:93} INFO - Data columns (total 6 columns):
+[2025-09-27T12:15:10.698+0000] {subprocess.py:93} INFO -  #   Column          Dtype
+[2025-09-27T12:15:10.698+0000] {subprocess.py:93} INFO - ---  ------          -----
+[2025-09-27T12:15:10.699+0000] {subprocess.py:93} INFO -  0   sale_id         int64
+[2025-09-27T12:15:10.699+0000] {subprocess.py:93} INFO -  1   sales_date      datetime64[ns]
+[2025-09-27T12:15:10.699+0000] {subprocess.py:93} INFO -  2   category        object
+[2025-09-27T12:15:10.700+0000] {subprocess.py:93} INFO -  3   price           float64
+[2025-09-27T12:15:10.700+0000] {subprocess.py:93} INFO -  4   quantity        int64
+[2025-09-27T12:15:10.700+0000] {subprocess.py:93} INFO -  5   customer_notes  object
+[2025-09-27T12:15:10.701+0000] {subprocess.py:93} INFO - dtypes: datetime64[ns](1), float64(1), int64(2), object(2)
+[2025-09-27T12:15:10.701+0000] {subprocess.py:93} INFO - memory usage: 682.1 MB
+[2025-09-27T12:15:10.702+0000] {subprocess.py:93} INFO - Traceback (most recent call last):
+[2025-09-27T12:15:10.702+0000] {subprocess.py:93} INFO -   File "/home/***/scripts/generate_larges_sales_data.py", line 20, in <module>
+[2025-09-27T12:15:10.702+0000] {subprocess.py:93} INFO -     df.to_csv('./datasets/large_sales_data.csv',index=False)
+[2025-09-27T12:15:10.703+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.12/site-packages/pandas/core/generic.py", line 3902, in to_csv
+[2025-09-27T12:15:10.703+0000] {subprocess.py:93} INFO -     return DataFrameRenderer(formatter).to_csv(
+[2025-09-27T12:15:10.703+0000] {subprocess.py:93} INFO -            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2025-09-27T12:15:10.704+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.12/site-packages/pandas/io/formats/format.py", line 1152, in to_csv
+[2025-09-27T12:15:10.704+0000] {subprocess.py:93} INFO -     csv_formatter.save()
+[2025-09-27T12:15:10.704+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.12/site-packages/pandas/io/formats/csvs.py", line 247, in save
+[2025-09-27T12:15:10.705+0000] {subprocess.py:93} INFO -     with get_handle(
+[2025-09-27T12:15:10.705+0000] {subprocess.py:93} INFO -          ^^^^^^^^^^^
+[2025-09-27T12:15:10.705+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.12/site-packages/pandas/io/common.py", line 739, in get_handle
+[2025-09-27T12:15:10.706+0000] {subprocess.py:93} INFO -     check_parent_directory(str(handle))
+[2025-09-27T12:15:10.706+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.12/site-packages/pandas/io/common.py", line 604, in check_parent_directory
+[2025-09-27T12:15:10.707+0000] {subprocess.py:93} INFO -     raise OSError(rf"Cannot save file into a non-existent directory: '{parent}'")
+[2025-09-27T12:15:10.707+0000] {subprocess.py:93} INFO - OSError: Cannot save file into a non-existent directory: 'datasets'
+[2025-09-27T12:15:11.091+0000] {subprocess.py:97} INFO - Command exited with return code 1
+[2025-09-27T12:15:11.092+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-09-27T12:15:11.116+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/bash.py", line 243, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2025-09-27T12:15:11.128+0000] {taskinstance.py:1206} INFO - Marking task as FAILED. dag_id=sales_etl_pipeline, task_id=generate_sales, run_id=scheduled__2025-09-26T00:00:00+00:00, execution_date=20250926T000000, start_date=20250927T121500, end_date=20250927T121511
+[2025-09-27T12:15:11.163+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 5 for task generate_sales (Bash command failed. The command returned a non-zero exit code 1.; 820)
+[2025-09-27T12:15:11.203+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 1
+[2025-09-27T12:15:11.278+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-09-27T12:15:11.289+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

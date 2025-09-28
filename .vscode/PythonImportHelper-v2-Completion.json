@@ -1,0 +1,130 @@
+[
+    {
+        "label": "DAG",
+        "importPath": "airflow",
+        "description": "airflow",
+        "isExtraImport": true,
+        "detail": "airflow",
+        "documentation": {}
+    },
+    {
+        "label": "PythonOperator",
+        "importPath": "airflow.operators.python",
+        "description": "airflow.operators.python",
+        "isExtraImport": true,
+        "detail": "airflow.operators.python",
+        "documentation": {}
+    },
+    {
+        "label": "datetime",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "generate_large_sales_data",
+        "importPath": "plugins.scripts.scripts",
+        "description": "plugins.scripts.scripts",
+        "isExtraImport": true,
+        "detail": "plugins.scripts.scripts",
+        "documentation": {}
+    },
+    {
+        "label": "process_data",
+        "importPath": "plugins.scripts.scripts",
+        "description": "plugins.scripts.scripts",
+        "isExtraImport": true,
+        "detail": "plugins.scripts.scripts",
+        "documentation": {}
+    },
+    {
+        "label": "serve_data",
+        "importPath": "plugins.scripts.scripts",
+        "description": "plugins.scripts.scripts",
+        "isExtraImport": true,
+        "detail": "plugins.scripts.scripts",
+        "documentation": {}
+    },
+    {
+        "label": "numpy",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "numpy",
+        "description": "numpy",
+        "detail": "numpy",
+        "documentation": {}
+    },
+    {
+        "label": "pandas",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "pandas",
+        "description": "pandas",
+        "detail": "pandas",
+        "documentation": {}
+    },
+    {
+        "label": "create_engine",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "os",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
+        "documentation": {}
+    },
+    {
+        "label": "default_args",
+        "kind": 5,
+        "importPath": "dags.sales_etl_dag",
+        "description": "dags.sales_etl_dag",
+        "peekOfCode": "default_args = {\n    \"owner\": \"hafiz\",\n    \"retries\": 1,\n}\nwith DAG(\n    dag_id=\"sales_etl_pipeline\",\n    start_date=datetime(2025, 9, 1),\n    schedule_interval=\"@daily\",\n    catchup=False,\n    default_args=default_args",
+        "detail": "dags.sales_etl_dag",
+        "documentation": {}
+    },
+    {
+        "label": "generate_large_sales_data",
+        "kind": 2,
+        "importPath": "plugins.scripts.scripts",
+        "description": "plugins.scripts.scripts",
+        "peekOfCode": "def generate_large_sales_data(output_dir):\n    rows = 5_000_000  # 5 million rows\n    categories = ['Electronics', 'Clothing', 'Books', 'Home', 'Sports']\n    np.random.seed(42)\n    df = pd.DataFrame({\n        'sale_id': np.arange(1,rows+1),\n        'sales_date': pd.date_range('2022-01-01', periods=rows, freq='T'),\n        'category': np.random.choice(categories,size=rows),\n        'price': np.random.uniform(5, 2000, size=rows),\n        'quantity': np.random.randint(1, 10, size=rows),",
+        "detail": "plugins.scripts.scripts",
+        "documentation": {}
+    },
+    {
+        "label": "process_data",
+        "kind": 2,
+        "importPath": "plugins.scripts.scripts",
+        "description": "plugins.scripts.scripts",
+        "peekOfCode": "def process_data(output_dir):\n    # Steps:\n    # Read in chunksize=100_000.\n    chunk_size=100000\n    processed_chunk=[]\n    for chunk_df in pd.read_csv(f\"{output_dir}/large_sales_data.csv\", chunksize=chunk_size, parse_dates=['sales_date']):\n        # Drop unused column (df['customer_notes']) early\n        chunk_df = chunk_df.drop(columns=['customer_notes'])\n        # Convert category to categorical\n        chunk_df['category'] = chunk_df['category'].astype('category')",
+        "detail": "plugins.scripts.scripts",
+        "documentation": {}
+    },
+    {
+        "label": "serve_data",
+        "kind": 2,
+        "importPath": "plugins.scripts.scripts",
+        "description": "plugins.scripts.scripts",
+        "peekOfCode": "def serve_data(output_dir):\n    engine = create_engine('postgresql://airflow:airflow@postgres:5432/airflow')\n    df = pd.read_parquet(f\"{output_dir}/cleaned_larged_sales_data.parquet\")\n    df.to_sql('large_sales', engine, if_exists='replace',index=False, schema='marts')\n    print(f'✅ Large Sales data set of {len(df)} rows saved to postgres database')",
+        "detail": "plugins.scripts.scripts",
+        "documentation": {}
+    },
+    {
+        "label": "output_dir",
+        "kind": 5,
+        "importPath": "plugins.scripts.scripts",
+        "description": "plugins.scripts.scripts",
+        "peekOfCode": "output_dir = \"/home/airflow/datasets\"\nos.makedirs(output_dir, exist_ok=True)\ndef generate_large_sales_data(output_dir):\n    rows = 5_000_000  # 5 million rows\n    categories = ['Electronics', 'Clothing', 'Books', 'Home', 'Sports']\n    np.random.seed(42)\n    df = pd.DataFrame({\n        'sale_id': np.arange(1,rows+1),\n        'sales_date': pd.date_range('2022-01-01', periods=rows, freq='T'),\n        'category': np.random.choice(categories,size=rows),",
+        "detail": "plugins.scripts.scripts",
+        "documentation": {}
+    }
+]
